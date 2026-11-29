@@ -1,7 +1,7 @@
 <script setup>
 import Layout from '../Layout.vue'
 import { lang, t } from '../i18n'
-import { bio, collaborators, highlights, members, releases } from '../data/history'
+import { bio, collaborators, members, releases } from '../data/history'
 
 const first = (r) => r.editions[0].date.slice(0, 4)
 const disc = [
@@ -27,11 +27,7 @@ const disc = [
             </ul>
           </div>
         </div>
-        <h2 class="eyebrow">{{ t('inShort') }}</h2>
-        <ol class="lines">
-          <li v-for="h in highlights" :key="h.year"><span>{{ h.year }}<abbr v-if="h.unsure" class="q" :title="t('unsure')">?</abbr></span>{{ h.text[lang] }}</li>
-        </ol>
-        <p><a class="more" href="/timeline/">{{ t('fullTimeline') }} →</a></p>
+        <p class="to-tl"><a href="/timeline/">{{ t('fullTimeline') }} →</a></p>
       </section>
       <section>
         <h2 class="eyebrow">{{ t('members') }}</h2>
@@ -60,9 +56,7 @@ const disc = [
 .disc .y { font:400 .8rem/1 var(--mono); color:var(--dim); font-variant-numeric:tabular-nums; }
 .disc a { text-decoration:none; } .disc a:hover { text-decoration:underline; }
 .disc small { color:var(--dim); font-size:.8rem; white-space:nowrap; }
-.lines { list-style:none; margin:0; padding:0; display:grid; gap:.75rem; font-size:1.1rem; }
-.lines li { display:grid; grid-template-columns:3.5rem minmax(0, 1fr); gap:.75rem; }
-.lines span { font:400 .8rem/2 var(--mono); color:var(--dim); font-variant-numeric:tabular-nums; }
+.to-tl { margin:2rem 0 0; }
 .people { margin:0; display:grid; gap:0; }
 .people li { display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap; padding:.6rem 0; border-top:1px solid var(--line); }
 .people b { font-weight:600; }

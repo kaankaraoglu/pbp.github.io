@@ -130,16 +130,6 @@ export const members = [
   { name: 'Emre Demirel', roles: ['bass'] },
 ]
 
-// The short bio: one dated sentence per line.
-export const highlights = [
-  { year: 1999, text: { tr: "İzmir'de Affliction adıyla kuruldu.", en: 'Formed in İzmir as Affliction.' } },
-  { year: 2003, text: { tr: 'İlk albüm One Reality.', en: 'First album, One Reality.' } },
-  { year: 2010, text: { tr: "Warbringer ile Avrupa'da 18 konser.", en: '18 dates across Europe with Warbringer.' } },
-  { year: 2011, unsure: true, text: { tr: '12 yılın sonunda adı Pitch Black Process oldu.', en: 'After 12 years, the band became Pitch Black Process.' } },
-  { year: 2013, text: { tr: "Hand of God? İsveç'te Daniel Bergstrand ile kaydedildi.", en: 'Hand of God?, recorded in Sweden with Daniel Bergstrand.' } },
-  { year: 2019, text: { tr: "Londra'daki ilk Dünya Metal Kongresi'nde Türkiye'yi temsil etti.", en: 'Represented Turkey at the first World Metal Congress, London.' } },
-]
-
 export const collaborators = [
   { name: 'Daniel Bergstrand', what: { tr: 'Prodüktör', en: 'Producer' } },
   { name: 'Niclas Engelin', what: { tr: 'Deceiver (2021)', en: 'Deceiver (2021)' } },
