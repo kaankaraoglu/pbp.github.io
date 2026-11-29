@@ -17,20 +17,20 @@ const nav = [['timeline', '/timeline/', 'Timeline'], ['music', '/music/', 'Music
       </button>
     </div>
   </header>
-  <main :class="{ wide: current === 'Timeline' }"><slot /></main>
+  <slot name="hero" />
+  <main><slot /></main>
   <footer lang="en">© Pitch Black Process</footer>
 </template>
 
 <style>
-.top { display:flex; align-items:center; justify-content:space-between; gap:1rem 2rem; flex-wrap:wrap; padding:1.25rem max(1rem, env(safe-area-inset-right, 0px)) 1.25rem max(1rem, env(safe-area-inset-left, 0px)); }
+.top { position:relative; z-index:2; display:flex; align-items:center; justify-content:space-between; gap:1rem 2rem; flex-wrap:wrap; padding:1.25rem max(1rem, env(safe-area-inset-right, 0px)) 1.25rem max(1rem, env(safe-area-inset-left, 0px)); }
 .mark img { display:block; height:1rem; width:auto; }
 .top nav { display:flex; gap:.5rem 1.5rem; flex-wrap:wrap; font:600 .75rem/1 var(--mono); letter-spacing:.12em; text-transform:uppercase; }
 .top nav a { text-decoration:none; color:var(--dim); }
 .top nav a:hover, .top nav a[aria-current] { color:var(--fg); }
 .langs { display:flex; }
-main { max-width:42rem; margin:0 auto; padding:0 1rem; }
-main.wide { max-width:68rem; }
-main p a { text-decoration:none; margin:0 .75rem; }
+main { max-width:68rem; margin:0 auto; padding:0 max(1rem, env(safe-area-inset-right, 0px)) 0 max(1rem, env(safe-area-inset-left, 0px)); }
+main p { max-width:42rem; }
 h2 { border-bottom:1px solid var(--line); padding-bottom:.25rem; }
 ul { padding:0; list-style:none; }
 h3 { font-size:1rem; color:var(--dim); }

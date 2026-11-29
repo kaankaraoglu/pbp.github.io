@@ -28,16 +28,24 @@ export const releases = [
   },
   {
     id: 'hand-of-god', title: 'Hand of God?', type: 'album', cover: 'hand-of-god',
-    spotify: '47yRdyCKeH9hC7TjMS4BPm',
+    spotify: '47yRdyCKeH9hC7TjMS4BPm', length: '42:52',
     editions: [
       { date: '2013-06-16', kind: 'original', label: 'Sliptrick Records' },
+      { date: '2017', kind: 'withdrawn', label: null, unsure: true },
       { date: '2021-02-28', kind: 'reissue', label: 'Rakun Müzik' },
+    ],
+    tracks: ['To the Villain', 'Hand of God?', 'Deceiver', 'Fabricated Lives', 'Wither Away', 'Personal Apocalypse', 'Distant Spheres', 'Blinded', 'Sophisticated Facade', 'Affliction Defiant'],
+    credits: [
+      { role: { tr: 'Prodüksiyon', en: 'Produced' }, who: 'Daniel Bergstrand & PBP' },
+      { role: { tr: 'Kayıt ve miks', en: 'Recorded & mixed' }, who: 'Dugout Studios, Uppsala' },
+      { role: { tr: 'Mastering', en: 'Mastered' }, who: 'Thomas Eberger, Stockholm Mastering' },
     ],
   },
   {
     id: 'derin', title: 'Derin', type: 'album', cover: 'derin',
     spotify: '7FBYbZcTb9kokf6U8Lu0Q6',
     editions: [{ date: '2016-12-02', kind: 'original', label: 'Atlantis Yapım / EMP Label Group' }],
+    credits: [{ role: { tr: 'Kayıt', en: 'Recorded' }, who: 'Dugout Studios, Uppsala (2015)' }],
   },
   {
     id: 'zahid-bizi-tan-eyleme', title: 'Zahid Bizi Tan Eyleme', type: 'single', from: 'SIR',
@@ -59,6 +67,7 @@ const releaseNotes = {
   'one-reality/original': { tr: 'İlk albüm.', en: 'Debut album.' },
   'deceiver/original': { tr: 'Pitch Black Process adıyla ilk yayın.', en: 'First release as Pitch Black Process.' },
   'hand-of-god/original': { tr: "Uppsala'da Dugout Studios'ta, Daniel Bergstrand ile kaydedildi.", en: 'Recorded at Dugout Studios, Uppsala, with Daniel Bergstrand.' },
+  'hand-of-god/withdrawn': { tr: 'Dijital platformlardan kaldırıldı.', en: 'Taken off streaming platforms.' },
   'hand-of-god/reissue': { tr: '2013 albümünün yeniden basımı.', en: 'Reissue of the 2013 album.' },
   'zahid-bizi-tan-eyleme/original': { tr: "SIR EP'sinin ilk parçası.", en: 'First track from the SIR EP.' },
   'heroes-of-2020/original': { tr: 'Karantinada, uzaktan kaydedildi.', en: 'Recorded remotely during lockdown.' },
@@ -93,7 +102,8 @@ export function timeline() {
     ...events.map((e) => ({ ...e, filter: e.kind === 'live' ? 'live' : 'biz' })),
     ...releases.flatMap((r) => r.editions.map((ed) => ({
       date: ed.date,
-      kind: ed.kind === 'reissue' ? 'reissue' : r.type,
+      kind: ed.kind === 'original' ? r.type : ed.kind,
+      unsure: ed.unsure,
       filter: 'rel',
       release: r,
       edition: ed,
@@ -109,3 +119,43 @@ export function timeline() {
   }
   return years
 }
+
+// Current line-up. `unsure` marks someone the band has not confirmed.
+export const members = [
+  { name: 'Emrah Demirel', roles: ['vocals', 'guitar'] },
+  { name: 'Kerem İnci', roles: ['guitar'] },
+  { name: 'Emre Demirel', roles: ['bass'] },
+  { name: 'Fikri Yargıcı', roles: ['drums'], unsure: true },
+]
+
+// The short bio: one dated sentence per line.
+export const highlights = [
+  { year: 1999, text: { tr: "İzmir'de Affliction adıyla kuruldu.", en: 'Formed in İzmir as Affliction.' } },
+  { year: 2003, text: { tr: 'İlk albüm One Reality.', en: 'First album, One Reality.' } },
+  { year: 2010, text: { tr: "Warbringer ile Avrupa'da 18 konser.", en: '18 dates across Europe with Warbringer.' } },
+  { year: 2011, unsure: true, text: { tr: '12 yılın sonunda adı Pitch Black Process oldu.', en: 'After 12 years, the band became Pitch Black Process.' } },
+  { year: 2013, text: { tr: "Hand of God? İsveç'te Daniel Bergstrand ile kaydedildi.", en: 'Hand of God?, recorded in Sweden with Daniel Bergstrand.' } },
+  { year: 2019, text: { tr: "Londra'daki ilk Dünya Metal Kongresi'nde Türkiye'yi temsil etti.", en: 'Represented Turkey at the first World Metal Congress, London.' } },
+]
+
+export const collaborators = [
+  { name: 'Daniel Bergstrand', what: { tr: 'Prodüktör', en: 'Producer' } },
+  { name: 'Niclas Engelin', what: { tr: 'Deceiver (2021)', en: 'Deceiver (2021)' } },
+  { name: 'Hayko Cepkin', what: { tr: 'Zahid Bizi Tan Eyleme', en: 'Zahid Bizi Tan Eyleme' } },
+  { name: 'Cengiz Tural', what: { tr: 'Heroes of 2020', en: 'Heroes of 2020' } },
+]
+
+// Upcoming shows: { date: 'YYYY-MM-DD', venue, city }.
+export const shows = []
+
+export const links = [
+  { label: 'Spotify', url: 'https://open.spotify.com/album/47yRdyCKeH9hC7TjMS4BPm' },
+  { label: 'YouTube', url: 'https://youtube.com/pitchblackprocess' },
+  { label: 'Facebook', url: 'https://www.facebook.com/pitchblackprocess' },
+  { label: 'pitchblackprocess.com', url: 'https://www.pitchblackprocess.com/' },
+]
+
+// Every edition of every release, newest first.
+export const latestEdition = () => releases
+  .flatMap((r) => r.editions.filter((e) => e.kind !== 'withdrawn').map((e) => ({ release: r, edition: e })))
+  .sort((a, b) => b.edition.date.localeCompare(a.edition.date))[0]

@@ -44,7 +44,7 @@ const width = (n) => (n.to ?? now) - n.from
               <li v-if="shown(row)">
                 <span class="kind" :class="row.kind === 'name' || row.kind === 'reissue' ? 'mark' : row.release ? 'rel' : ''">{{ t('kinds')[row.kind] }}</span>
                 <span v-if="row.release">
-                  <b lang="en">{{ row.release.title }}</b>{{ /[?!]$/.test(row.release.title) ? '' : '.' }} {{ note(row) }}
+                  <a :href="`/music/#${row.release.id}`" lang="en"><b>{{ row.release.title }}</b></a>{{ /[?!]$/.test(row.release.title) ? '' : '.' }} {{ note(row) }}<abbr v-if="row.unsure" class="q" :title="t('unsure')">?</abbr>
                   <small>{{ meta(row) }}</small>
                 </span>
                 <span v-else>
@@ -78,6 +78,8 @@ const width = (n) => (n.to ?? now) - n.from
 .yr ul { margin:0; display:grid; gap:.6rem; }
 .yr ul li { display:grid; grid-template-columns:5.5rem minmax(0, 1fr); gap:.8rem; align-items:baseline; }
 .yr b { font-weight:600; }
+.yr a { text-decoration:none; }
+.yr a:hover b { text-decoration:underline; }
 .yr small { font-size:.85rem; margin-left:.35em; }
 .kind { font:600 .6rem/1 var(--mono); letter-spacing:.1em; text-transform:uppercase; color:var(--dim); border:1px solid var(--line); padding:.3rem .35rem; text-align:center; }
 .kind.rel { color:var(--fg); border-color:#55534d; }
