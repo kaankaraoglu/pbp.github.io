@@ -24,14 +24,6 @@ button { font:inherit; }
 .display { font-family:var(--display); font-weight:800; font-stretch:65%; line-height:.9; text-transform:uppercase; margin:0; }
 .page-title { font-size:clamp(2.5rem, 7vw, 4rem); margin:2rem 0; }
 
-/* Page fade: in on load, out when following a link. */
-body { animation: fade-in 2s ease-out backwards; transition: opacity 2s ease; }
-body.leaving { opacity: 0; }
-@keyframes fade-in { from { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) {
-  body { animation: none; transition: none; }
-}
-
 .flag { background:none; border:0; padding:0 .2em; cursor:pointer; color:inherit; opacity:.5; }
 .flag:hover { opacity:.8; }
 .flag:disabled { opacity:1; cursor:default; }
