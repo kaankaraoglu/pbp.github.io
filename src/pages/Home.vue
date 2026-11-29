@@ -2,7 +2,8 @@
 import { onMounted, onUnmounted, ref } from 'vue'
 import Layout from '../Layout.vue'
 import { lang, t } from '../i18n'
-import { highlights, latestEdition, shows } from '../data/history'
+import { latestEdition, listen, shows } from '../data/history'
+import { icons } from '../icons'
 
 const latest = latestEdition()
 const next = shows[0]
@@ -54,6 +55,13 @@ onUnmounted(() => removeEventListener('resize', onResize))
         <div class="centre">
           <h1 lang="en"><img src="/logo.png" alt="Pitch Black Process" width="3600" height="471"></h1>
           <p class="eyebrow">{{ t('tagline') }}</p>
+          <ul class="listen-icons" :aria-label="t('listen')">
+            <li v-for="l in listen" :key="l.label">
+              <a :href="l.url" target="_blank" rel="noopener" :aria-label="l.label" :title="l.label">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="icons[l.icon]" /></svg>
+              </a>
+            </li>
+          </ul>
         </div>
         <div class="card">
           <a href="/timeline/">
@@ -75,15 +83,6 @@ onUnmounted(() => removeEventListener('resize', onResize))
       </section>
     </template>
 
-    <section class="short">
-      <h2 class="display">{{ t('inShort') }}</h2>
-      <div>
-        <ol>
-          <li v-for="h in highlights" :key="h.year"><span>{{ h.year }}<abbr v-if="h.unsure" class="q" :title="t('unsure')">?</abbr></span>{{ h.text[lang] }}</li>
-        </ol>
-        <p><a class="more" href="/timeline/">{{ t('fullTimeline') }} →</a></p>
-      </div>
-    </section>
   </Layout>
 </template>
 
@@ -104,15 +103,12 @@ onUnmounted(() => removeEventListener('resize', onResize))
 .card .v { font:800 1.35rem/1.1 var(--display); font-stretch:75%; text-transform:uppercase; }
 .card .s { color:var(--dim); font-size:.85rem; }
 .card em { color:var(--accent); font-style:normal; }
-.short { display:grid; grid-template-columns:minmax(0, 14rem) minmax(0, 1fr); gap:2rem; padding:3.5rem 0 1rem; }
-.short h2 { font-size:1.6rem; border:0; padding:0; }
-.short ol { list-style:none; margin:0; padding:0; display:grid; gap:.75rem; font-size:1.1rem; }
-.short li { display:grid; grid-template-columns:3.5rem minmax(0, 1fr); gap:.75rem; }
-.short li span { font:400 .8rem/2 var(--mono); color:var(--dim); font-variant-numeric:tabular-nums; }
-.more { font:600 .7rem/1 var(--mono); letter-spacing:.1em; text-transform:uppercase; text-decoration:none; color:var(--dim); }
-.more:hover { color:var(--fg); }
+.listen-icons { list-style:none; margin:.25rem 0 0; padding:0; display:flex; gap:1.25rem; justify-content:center; }
+.listen-icons a { display:block; padding:.35rem; color:var(--dim); }
+.listen-icons a:hover { color:var(--fg); }
+.listen-icons svg { display:block; width:1.6rem; height:1.6rem; fill:currentColor; }
 /* Wider than a phone: the home page fills exactly one screen. The hero takes
-   whatever height the strip, bio and footer leave (flex), and the logo shrinks
+   whatever height the strip and footer leave (flex), and the logo shrinks
    on short screens so it all still fits. */
 @media (min-width: 40.0625rem) {
   #app:has(.hero) { display:flex; flex-direction:column; min-height:100vh; min-height:100dvh; }
@@ -120,18 +116,13 @@ onUnmounted(() => removeEventListener('resize', onResize))
   #app:has(.hero) > footer { padding:1.5rem 1rem; }
   .hero { min-height:0; flex:1 0 auto; }
   .hero .centre { padding:4.25rem 1rem 1.5rem; gap:1rem; }
-  .hero h1 img { width:max(12rem, min(86vw, 46rem, calc((100vh - 36rem) * 7.64))); width:max(12rem, min(86vw, 46rem, calc((100dvh - 36rem) * 7.64))); }
+  .hero h1 img { width:max(12rem, min(86vw, 46rem, calc((100vh - 22rem) * 7.64))); width:max(12rem, min(86vw, 46rem, calc((100dvh - 22rem) * 7.64))); }
   .card a { padding:1rem 1.75rem; }
-  .short { padding:2rem 0 0; }
-  .short ol { gap:.4rem; font-size:1.05rem; }
 }
 @media (min-width: 40.0625rem) and (max-height: 50rem) {
-  .short { padding-top:1.25rem; }
-  .short ol { gap:.15rem; font-size:1rem; }
   .card a { padding:.75rem 1.75rem; gap:.25rem; }
 }
 @media (max-width: 44rem) {
   .card { grid-template-columns:1fr; } .card a { border-right:0; border-bottom:1px solid var(--line); } .card a:last-child { border-bottom:0; }
-  .short { grid-template-columns:1fr; gap:1rem; }
 }
 </style>
