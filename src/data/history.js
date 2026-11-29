@@ -51,6 +51,7 @@ export const releases = [
   {
     id: 'zahid-bizi-tan-eyleme', title: 'Zahid Bizi Tan Eyleme', type: 'single', from: 'SIR',
     feat: 'Hayko Cepkin',
+    credits: [{ role: { tr: 'Kayıt', en: 'Recorded' }, who: 'Dugout Studios, Uppsala, with Daniel Bergstrand' }],
     editions: [{ date: '2019-03-15', kind: 'original', label: '1877 PM' }],
   },
   {
@@ -59,6 +60,7 @@ export const releases = [
   },
   {
     id: 'buselik-makamina', title: 'Buselik Makamına', type: 'single', from: 'SIR',
+    credits: [{ role: { tr: 'Kayıt', en: 'Recorded' }, who: 'Dugout Studios, Uppsala, with Daniel Bergstrand' }],
     editions: [{ date: '2020-11', kind: 'original', label: null }],
   },
 ]
@@ -87,7 +89,7 @@ export const events = [
   { date: '2015', kind: 'partner', text: { tr: 'EVH ve Fender ailesine katıldı.', en: 'Joined the EVH and Fender family.' } },
   { date: '2016', kind: 'label', text: { tr: "Avrupa için EMP Label Group ile anlaştı.", en: 'Signed with EMP Label Group for Europe.' } },
   { date: '2017-09-01', kind: 'live', text: { tr: 'kRock Festival, Herson, Ukrayna.', en: 'kRock Festival, Kherson, Ukraine.' } },
-  { date: '2019', kind: 'live', text: { tr: "Londra'da ilki düzenlenen Dünya Metal Kongresi'nde Türkiye'yi temsil etti.", en: 'Represented Turkey at the first World Metal Congress, London.' } },
+  { date: '2019', kind: 'live', text: { tr: "Zahid Bizi Tan Eyleme videosuyla, Londra'da ilki düzenlenen Dünya Metal Kongresi'nde Türkiye'yi temsil etti.", en: 'Zahid Bizi Tan Eyleme chosen to represent Turkey at the first World Metal Congress, London.' } },
   { date: '2021', kind: 'label', text: { tr: "Eski albümler Rakun Müzik'e taşınıyor.", en: 'Back catalogue moves to Rakun Müzik.' } },
 ]
 
@@ -121,12 +123,11 @@ export function timeline() {
   return years
 }
 
-// Current line-up. `unsure` marks someone the band has not confirmed.
+// Current line-up, as in the band's official bio. `unsure` marks someone the band has not confirmed.
 export const members = [
   { name: 'Emrah Demirel', roles: ['vocals', 'guitar'] },
   { name: 'Kerem İnci', roles: ['guitar'] },
   { name: 'Emre Demirel', roles: ['bass'] },
-  { name: 'Fikri Yargıcı', roles: ['drums'], unsure: true },
 ]
 
 // The short bio: one dated sentence per line.
@@ -144,6 +145,27 @@ export const collaborators = [
   { name: 'Niclas Engelin', what: { tr: 'Deceiver (2021)', en: 'Deceiver (2021)' } },
   { name: 'Hayko Cepkin', what: { tr: 'Zahid Bizi Tan Eyleme', en: 'Zahid Bizi Tan Eyleme' } },
   { name: 'Cengiz Tural', what: { tr: 'Heroes of 2020', en: 'Heroes of 2020' } },
+]
+
+// The band's official bio, shown at the top of the Band page.
+// One entry per paragraph. Album and single lists are built from `releases`.
+export const bio = [
+  {
+    en: 'Pitch Black Process, formerly known as Affliction, now consisting of Emrah Demirel, Kerem İnci and Emre Demirel, formed in February 1999 in İzmir, Turkey.',
+    tr: "An itibarıyla Emrah Demirel, Kerem İnci ve Emre Demirel'den oluşan Pitch Black Process, 1999'un Şubat ayında Affliction adıyla kuruldu.",
+  },
+  {
+    en: 'After 12 years, the band made the difficult decision to change its name and continue as Pitch Black Process. PBP has released 4 albums and 3 singles.',
+    tr: '12 yılın sonunda grubun adını Pitch Black Process olarak değiştirdiler. Grup şu ana kadar 4 albüm, 3 tekli yayınladı.',
+  },
+  {
+    en: 'Zahid Bizi Tan Eyleme was chosen to represent Turkey at the World Metal Congress, held for the first time in London in 2019.',
+    tr: "PBP, Zahid Bizi Tan Eyleme videosu ile, 2019 yılında Londra'da ilki düzenlenen Dünya Metal Kongresi'nde Türkiye'yi temsil etmesi için davet aldı.",
+  },
+  {
+    en: 'Hand of God?, Derin and SIR were recorded at Dugout Studios, Sweden, with the renowned producer Daniel Bergstrand.',
+    tr: "Hand of God?, Derin ve SIR, İsveç'te dünyaca ünlü prodüktör Daniel Bergstrand ile kaydedildi.",
+  },
 ]
 
 // Upcoming shows: { date: 'YYYY-MM-DD', venue, city }.
