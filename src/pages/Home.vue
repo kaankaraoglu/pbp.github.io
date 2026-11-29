@@ -90,7 +90,7 @@ onUnmounted(() => removeEventListener('resize', onResize))
 /* Full-bleed hero over the smoke canvas. To use a band photo instead,
    add it to public/ and set background:url(/hero.jpg) center/cover on .hero
    with .smoke hidden. */
-.hero { position:relative; isolation:isolate; min-height:min(78vh, 46rem); display:grid; grid-template-rows:1fr auto; margin-top:-4.5rem; background:var(--bg); }
+.hero { position:relative; isolation:isolate; min-height:min(78vh, 46rem); display:grid; grid-template-rows:1fr auto; background:var(--bg); }
 .smoke { position:absolute; inset:0; width:100%; height:100%; z-index:-1; display:block; }
 .hero .centre { align-self:end; display:grid; gap:1.25rem; justify-items:center; text-align:center; padding:6rem 1rem 2.5rem; }
 .hero h1 { margin:0; }

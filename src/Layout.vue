@@ -5,7 +5,7 @@ const nav = [['home', '/', 'Home'], ['timeline', '/timeline/', 'Timeline'], ['mu
 </script>
 
 <template>
-  <header class="top">
+  <header class="top" :class="{ over: current === 'Home' }">
     <a class="mark" href="/" lang="en"><img src="/logo.png" alt="Pitch Black Process" width="3600" height="471"></a>
     <nav>
       <a v-for="[key, href, id] in nav" :key="key" :href="href" :aria-current="current === id ? 'page' : null">{{ t(key) }}</a>
@@ -24,6 +24,7 @@ const nav = [['home', '/', 'Home'], ['timeline', '/timeline/', 'Timeline'], ['mu
 
 <style>
 .top { position:relative; z-index:2; display:flex; align-items:center; justify-content:space-between; gap:1rem 2rem; flex-wrap:wrap; padding:1.25rem max(1rem, env(safe-area-inset-right, 0px)) 1.25rem max(1rem, env(safe-area-inset-left, 0px)); }
+.top.over { position:absolute; inset:0 0 auto; }
 .mark img { display:block; height:1rem; width:auto; }
 .top nav { display:flex; gap:.5rem 1.5rem; flex-wrap:wrap; font:600 .75rem/1 var(--mono); letter-spacing:.12em; text-transform:uppercase; }
 .top nav a { text-decoration:none; color:var(--dim); }
