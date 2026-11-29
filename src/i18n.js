@@ -14,7 +14,7 @@ export const messages = {
     who: 'Who', latest: 'Latest', next: 'Next', inShort: 'In short', fullTimeline: 'Full timeline',
     whoTitle: 'Metal from İzmir', whoText: 'Formed in 1999 as Affliction.', noDates: 'No dates yet', booking: 'Get in touch',
     tagline: 'Metal · İzmir · since 1999', upcoming: 'Upcoming', past: 'Selected past shows',
-    worked: 'Worked with', links: 'Links', discography: 'Discography',
+    worked: 'Worked with', links: 'Links', discography: 'Discography', bio: 'Biography', albumsOnly: 'Albums',
     roles: { vocals: 'Vocals', guitar: 'Guitar', bass: 'Bass', drums: 'Drums' },
   },
   tr: {
@@ -30,7 +30,7 @@ export const messages = {
     who: 'Kim', latest: 'En son', next: 'Sırada', inShort: 'Kısaca', fullTimeline: 'Tüm tarihçe',
     whoTitle: 'İzmir\'den metal', whoText: '1999\'da Affliction adıyla kuruldu.', noDates: 'Henüz tarih yok', booking: 'İletişime geç',
     tagline: 'Metal · İzmir · 1999\'dan beri', upcoming: 'Yaklaşan', past: 'Geçmişten seçmeler',
-    worked: 'Birlikte çalıştıkları', links: 'Bağlantılar', discography: 'Diskografi',
+    worked: 'Birlikte çalıştıkları', links: 'Bağlantılar', discography: 'Diskografi', bio: 'Biyografi', albumsOnly: 'Albümler',
     roles: { vocals: 'Vokal', guitar: 'Gitar', bass: 'Bas', drums: 'Davul' },
   },
 }
