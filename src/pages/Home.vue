@@ -57,7 +57,7 @@ onUnmounted(() => removeEventListener('resize', onResize))
           <p class="eyebrow">{{ t('tagline') }}</p>
           <ul class="listen-icons" :aria-label="t('listen')">
             <li v-for="l in listen" :key="l.label">
-              <a :href="l.url" target="_blank" rel="noopener" :aria-label="l.label" :title="l.label">
+              <a :href="l.url" :style="{ '--brand': l.colour }" target="_blank" rel="noopener" :aria-label="l.label" :title="l.label">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="icons[l.icon]" /></svg>
               </a>
             </li>
@@ -105,7 +105,7 @@ onUnmounted(() => removeEventListener('resize', onResize))
 .card em { color:var(--accent); font-style:normal; }
 .listen-icons { list-style:none; margin:.25rem 0 0; padding:0; display:flex; gap:1.25rem; justify-content:center; }
 .listen-icons a { display:block; padding:.35rem; color:var(--dim); }
-.listen-icons a:hover { color:var(--fg); }
+.listen-icons a:hover, .listen-icons a:focus-visible { color:var(--brand, var(--fg)); }
 .listen-icons svg { display:block; width:1.6rem; height:1.6rem; fill:currentColor; }
 /* Wider than a phone: the home page fills exactly one screen. The hero takes
    whatever height the strip and footer leave (flex), and the logo shrinks
