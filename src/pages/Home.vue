@@ -1,16 +1,55 @@
 <script setup>
+import { onMounted, onUnmounted, ref } from 'vue'
 import Layout from '../Layout.vue'
 import { lang, t } from '../i18n'
 import { highlights, latestEdition, shows } from '../data/history'
 
 const latest = latestEdition()
 const next = shows[0]
+
+// Until there is a band photo, the hero shows slow grey smoke with film grain,
+// drawn once per size. Same seed every time, so it always looks the same.
+const smoke = ref(null)
+function draw() {
+  const c = smoke.value
+  if (!c) return
+  const ctx = c.getContext('2d')
+  const w = (c.width = c.offsetWidth)
+  const h = (c.height = c.offsetHeight)
+  ctx.fillStyle = '#0a0a0b'
+  ctx.fillRect(0, 0, w, h)
+  let s = 7
+  const r = () => (s = (s * 9301 + 49297) % 233280) / 233280
+  for (let i = 0; i < 70; i++) {
+    const x = r() * w, y = h * (0.15 + r() * 0.75), rad = 60 + r() * 260
+    const g = ctx.createRadialGradient(x, y, 0, x, y, rad)
+    const a = 0.03 + r() * 0.07
+    g.addColorStop(0, `rgba(205,200,190,${a})`)
+    g.addColorStop(1, 'rgba(205,200,190,0)')
+    ctx.fillStyle = g
+    ctx.fillRect(x - rad, y - rad, rad * 2, rad * 2)
+  }
+  const img = ctx.getImageData(0, 0, w, h), d = img.data
+  for (let i = 0; i < d.length; i += 4) { const n = (r() - 0.5) * 22; d[i] += n; d[i + 1] += n; d[i + 2] += n }
+  ctx.putImageData(img, 0, 0)
+  const v = ctx.createLinearGradient(0, 0, 0, h)
+  v.addColorStop(0, 'rgba(10,10,11,.55)')
+  v.addColorStop(0.5, 'rgba(10,10,11,0)')
+  v.addColorStop(1, 'rgba(10,10,11,.9)')
+  ctx.fillStyle = v
+  ctx.fillRect(0, 0, w, h)
+}
+let width = 0
+const onResize = () => { if (smoke.value && smoke.value.offsetWidth !== width) { width = smoke.value.offsetWidth; draw() } }
+onMounted(() => { width = smoke.value?.offsetWidth ?? 0; draw(); addEventListener('resize', onResize) })
+onUnmounted(() => removeEventListener('resize', onResize))
 </script>
 
 <template>
   <Layout>
     <template #hero>
       <section class="hero">
+        <canvas ref="smoke" class="smoke" aria-hidden="true"></canvas>
         <div class="centre">
           <h1 lang="en"><img src="/logo.png" alt="Pitch Black Process" width="3600" height="471"></h1>
           <p class="eyebrow">{{ t('tagline') }}</p>
@@ -48,16 +87,11 @@ const next = shows[0]
 </template>
 
 <style>
-/* Full-bleed hero. Swap the gradient for a band photo by setting
-   --photo: url(/hero.jpg) on .hero. */
-.hero { --photo: none; position:relative; min-height:min(78vh, 46rem); display:grid; grid-template-rows:1fr auto; margin-top:-4.5rem;
-  background:
-    linear-gradient(to bottom, rgba(10,10,11,.6), rgba(10,10,11,0) 35%, rgba(10,10,11,.2) 60%, var(--bg)),
-    var(--photo) center / cover no-repeat,
-    radial-gradient(ellipse 60% 45% at 30% 55%, rgba(235,231,222,.12), transparent 70%),
-    radial-gradient(ellipse 50% 40% at 72% 45%, rgba(235,231,222,.09), transparent 70%),
-    radial-gradient(ellipse 90% 60% at 50% 100%, rgba(235,231,222,.06), transparent 70%),
-    var(--bg); }
+/* Full-bleed hero over the smoke canvas. To use a band photo instead,
+   add it to public/ and set background:url(/hero.jpg) center/cover on .hero
+   with .smoke hidden. */
+.hero { position:relative; isolation:isolate; min-height:min(78vh, 46rem); display:grid; grid-template-rows:1fr auto; margin-top:-4.5rem; background:var(--bg); }
+.smoke { position:absolute; inset:0; width:100%; height:100%; z-index:-1; display:block; }
 .hero .centre { align-self:end; display:grid; gap:1.25rem; justify-items:center; text-align:center; padding:6rem 1rem 2.5rem; }
 .hero h1 { margin:0; }
 .hero h1 img { display:block; width:min(86vw, 46rem); height:auto; }
