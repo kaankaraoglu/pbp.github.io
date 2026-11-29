@@ -1,4 +1,6 @@
-import '@fontsource/cal-sans/400.css'
+import '@fontsource-variable/archivo/wdth.css'
+import '@fontsource/jetbrains-mono/400.css'
+import '@fontsource/jetbrains-mono/600.css'
 import { createApp } from 'vue'
 import './style.css'
 
