@@ -14,13 +14,20 @@ const meta = (row) => [
   row.edition.label ?? (row.release.type === 'album' ? t('labelUnknown') : null),
   row.edition.kind === 'reissue' && `${t('firstOut')} ${row.release.editions[0].date.slice(0, 4)}`,
 ].filter(Boolean).join(' · ')
-// Era widths follow the years each name covers, up to now.
+// Era widths are in proportion to the years each name was used, up to now.
 const now = new Date().getFullYear()
 const width = (n) => (n.to ?? now) - n.from
 </script>
 
 <template>
   <Layout current="Timeline">
+    <ol class="eras" :aria-label="t('namesLabel')" :style="{ gridTemplateColumns: names.map((n) => `minmax(0, ${width(n)}fr)`).join(' ') }">
+      <li v-for="n in names" :key="n.name" :class="{ current: !n.to }" lang="en">
+        <span>{{ n.name }}</span>
+        <span>{{ span(n) }}<abbr v-if="n.unsure" class="q" :title="t('unsure')">?</abbr></span>
+      </li>
+    </ol>
+
     <div class="tl-head">
       <h1 class="display">{{ t('timeline') }}</h1>
       <div class="chips" role="group" :aria-label="t('filterLabel')">
@@ -28,12 +35,6 @@ const width = (n) => (n.to ?? now) - n.from
       </div>
     </div>
 
-    <ol class="eras" :aria-label="t('namesLabel')">
-      <li v-for="n in names" :key="n.name" :class="{ current: !n.to }" :style="{ flexGrow: width(n) }" lang="en">
-        <span>{{ n.name }}</span>
-        <span>{{ span(n) }}<abbr v-if="n.unsure" class="q" :title="t('unsure')">?</abbr></span>
-      </li>
-    </ol>
 
     <ol class="years">
       <template v-for="y in years" :key="y.year">
@@ -60,15 +61,15 @@ const width = (n) => (n.to ?? now) - n.from
 </template>
 
 <style>
-.tl-head { display:flex; justify-content:space-between; align-items:end; gap:1rem; flex-wrap:wrap; margin:2rem 0 1.5rem; }
+.tl-head { display:flex; justify-content:space-between; align-items:end; gap:1rem; flex-wrap:wrap; margin:0 0 1.5rem; }
 .tl-head h1 { font-size:clamp(2.5rem, 7vw, 4rem); }
 .chips { display:flex; gap:.4rem; flex-wrap:wrap; }
 .chip { font:600 .7rem/1 var(--mono); letter-spacing:.08em; text-transform:uppercase; padding:.5rem .7rem; border:1px solid var(--line); border-radius:999px; color:var(--dim); background:none; cursor:pointer; }
 .chip:hover { color:var(--fg); }
 .chip[aria-pressed="true"] { color:var(--bg); background:var(--fg); border-color:var(--fg); }
 
-.eras { display:flex; gap:3px; margin:0 0 1rem; padding:0; list-style:none; font:600 .7rem/1 var(--mono); letter-spacing:.1em; text-transform:uppercase; }
-.eras li { flex-basis:0; min-width:0; display:flex; justify-content:space-between; gap:.5rem; flex-wrap:wrap; padding:.7rem .8rem; background:var(--era); color:var(--dim); }
+.eras { display:grid; gap:3px; margin:1.5rem 0 2rem; padding:0; list-style:none; font:600 .7rem/1 var(--mono); letter-spacing:.1em; text-transform:uppercase; }
+.eras li { min-width:0; display:flex; justify-content:space-between; gap:.5rem; flex-wrap:wrap; padding:.7rem .8rem; background:var(--era); color:var(--dim); }
 .eras li.current { background:var(--fg); color:var(--bg); }
 
 .years { list-style:none; margin:0; padding:0; }
@@ -90,6 +91,7 @@ const width = (n) => (n.to ?? now) - n.from
   .yr { grid-template-columns:1fr; gap:.6rem; }
   .yr ul li { grid-template-columns:1fr; gap:.3rem; }
   .kind { justify-self:start; }
-  .eras { flex-direction:column; }
+  .eras { font-size:.6rem; letter-spacing:.04em; }
+  .eras li { flex-direction:column; gap:.35rem; padding:.6rem; }
 }
 </style>
