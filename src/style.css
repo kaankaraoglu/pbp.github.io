@@ -13,7 +13,10 @@
   --mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
 }
 * { box-sizing: border-box; }
-body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 var(--body); font-synthesis:none; }
+body { margin:0; background:var(--bg); color:var(--fg); font:1rem/1.6 var(--body); font-synthesis:none; }
+/* Everything is sized in rem, so this scales all text (and spacing with it)
+   up by about 19% on anything wider than a phone. */
+@media (min-width: 40.0625rem) { html { font-size:118.75%; } }
 a { color:var(--fg); }
 a:hover { color:var(--dim); }
 button { font:inherit; }

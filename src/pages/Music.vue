@@ -47,7 +47,7 @@ const typeLabel = (r) => t('kinds')[r.type]
             <p class="eyebrow">{{ typeLabel(current) }} · {{ year(first(current)) }}<template v-if="current.from"> · SIR EP</template></p>
             <h1 class="display" lang="en">{{ current.title }}</h1>
             <p class="meta">
-              <template v-if="current.tracks">{{ current.tracks.length }} {{ t('tracks').toLowerCase() }}</template>
+              <template v-if="current.tracks">{{ current.tracks.length }} {{ t('trackCount') }}</template>
               <template v-if="current.length"> · {{ current.length }}</template>
               <template v-if="current.feat"> {{ lang === 'tr' ? `${current.feat} ile` : `with ${current.feat}` }}</template>
             </p>
