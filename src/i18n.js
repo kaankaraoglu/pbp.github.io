@@ -2,7 +2,7 @@ import { ref, watchEffect } from 'vue'
 
 export const messages = {
   en: {
-    timeline: 'Timeline', music: 'Music', shows: 'Shows', about: 'Band', contact: 'Contact',
+    home: 'Home', timeline: 'Timeline', music: 'Music', shows: 'Shows', about: 'Band', contact: 'Contact',
     noShows: 'No shows announced.',
     members: 'Line-up', albums: 'Albums & EPs', singles: 'Singles', asAffliction: 'As Affliction',
     filters: { all: 'All', rel: 'Releases', biz: 'Name & label', live: 'Live' },
@@ -18,7 +18,7 @@ export const messages = {
     roles: { vocals: 'Vocals', guitar: 'Guitar', bass: 'Bass', drums: 'Drums' },
   },
   tr: {
-    timeline: 'Tarihçe', music: 'Müzik', shows: 'Konserler', about: 'Grup', contact: 'İletişim',
+    home: 'Ana Sayfa', timeline: 'Tarihçe', music: 'Müzik', shows: 'Konserler', about: 'Grup', contact: 'İletişim',
     noShows: 'Duyurulmuş konser yok.',
     members: 'Kadro', albums: 'Albümler ve EP\'ler', singles: 'Single\'lar', asAffliction: 'Affliction adıyla',
     filters: { all: 'Tümü', rel: 'Yayınlar', biz: 'İsim ve şirket', live: 'Sahne' },
