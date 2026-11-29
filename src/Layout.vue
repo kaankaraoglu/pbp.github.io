@@ -1,7 +1,7 @@
 <script setup>
 import { lang, t } from './i18n'
 defineProps({ current: String })
-const nav = [['timeline', '/timeline/', 'Timeline'], ['music', '/music/', 'Music'], ['shows', '/shows/', 'Shows'], ['about', '/biography/', 'Biography'], ['contact', '/contact/', 'Contact']]
+const nav = [['home', '/', 'Home'], ['timeline', '/timeline/', 'Timeline'], ['music', '/music/', 'Music'], ['shows', '/shows/', 'Shows'], ['about', '/biography/', 'Biography'], ['contact', '/contact/', 'Contact']]
 </script>
 
 <template>
@@ -37,7 +37,7 @@ h3 { font-size:1rem; color:var(--dim); }
 small, footer { color:var(--dim); }
 footer { text-align:center; padding:4rem 1rem 3rem; font:400 .75rem/1 var(--mono); }
 @media (max-width: 40rem) {
-  .top nav { order:3; width:100%; flex-wrap:nowrap; justify-content:space-between; gap:.5rem; font-size:clamp(.6rem, 3vw, .72rem); letter-spacing:.02em; }
+  .top nav { order:3; width:100%; flex-wrap:nowrap; justify-content:space-between; gap:.35rem; font-size:clamp(.56rem, 2.85vw, .72rem); letter-spacing:0; }
   .top nav a { white-space:nowrap; }
 }
 </style>

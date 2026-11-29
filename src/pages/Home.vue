@@ -46,7 +46,7 @@ onUnmounted(() => removeEventListener('resize', onResize))
 </script>
 
 <template>
-  <Layout>
+  <Layout current="Home">
     <template #hero>
       <section class="hero">
         <canvas ref="smoke" class="smoke" aria-hidden="true"></canvas>
