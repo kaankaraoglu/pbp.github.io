@@ -7,7 +7,7 @@ export default defineConfig({
   plugins: [vue()],
   build: {
     rollupOptions: {
-      input: ['index.html', 'music/index.html', 'shows/index.html', 'biography/index.html', 'contact/index.html'],
+      input: ['index.html', 'timeline/index.html', 'music/index.html', 'shows/index.html', 'biography/index.html', 'contact/index.html'],
     },
   },
 })
