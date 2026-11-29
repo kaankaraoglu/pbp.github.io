@@ -149,10 +149,10 @@ export const collaborators = [
 // Upcoming shows: { date: 'YYYY-MM-DD', venue, city }.
 export const shows = []
 
-// Where to listen. Shown as icons on the home page.
+// Where to listen. Shown as icons on the home page, in the brand colour on hover.
 export const listen = [
-  { label: 'Spotify', icon: 'spotify', url: 'https://open.spotify.com/artist/3L90fW1E5CXEebumAP3CvD' },
-  { label: 'YouTube', icon: 'youtube', url: 'https://youtube.com/pitchblackprocess' },
+  { label: 'Spotify', icon: 'spotify', colour: '#1ED760', url: 'https://open.spotify.com/artist/3L90fW1E5CXEebumAP3CvD' },
+  { label: 'YouTube', icon: 'youtube', colour: '#FF0000', url: 'https://youtube.com/pitchblackprocess' },
 ]
 
 export const links = [
