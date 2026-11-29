@@ -39,9 +39,10 @@ function draw() {
   ctx.fillStyle = v
   ctx.fillRect(0, 0, w, h)
 }
-let width = 0
-const onResize = () => { if (smoke.value && smoke.value.offsetWidth !== width) { width = smoke.value.offsetWidth; draw() } }
-onMounted(() => { width = smoke.value?.offsetWidth ?? 0; draw(); addEventListener('resize', onResize) })
+// Redraw only when the hero's size changes (its height follows the window).
+let size = ''
+const onResize = () => { const c = smoke.value; const now = c && `${c.offsetWidth}x${c.offsetHeight}`; if (now && now !== size) { size = now; draw() } }
+onMounted(() => { onResize(); addEventListener('resize', onResize) })
 onUnmounted(() => removeEventListener('resize', onResize))
 </script>
 
@@ -110,6 +111,25 @@ onUnmounted(() => removeEventListener('resize', onResize))
 .short li span { font:400 .8rem/2 var(--mono); color:var(--dim); font-variant-numeric:tabular-nums; }
 .more { font:600 .7rem/1 var(--mono); letter-spacing:.1em; text-transform:uppercase; text-decoration:none; color:var(--dim); }
 .more:hover { color:var(--fg); }
+/* Wider than a phone: the home page fills exactly one screen. The hero takes
+   whatever height the strip, bio and footer leave (flex), and the logo shrinks
+   on short screens so it all still fits. */
+@media (min-width: 40.0625rem) {
+  #app:has(.hero) { display:flex; flex-direction:column; min-height:100vh; min-height:100dvh; }
+  #app:has(.hero) > main { width:100%; }
+  #app:has(.hero) > footer { padding:1.5rem 1rem; }
+  .hero { min-height:0; flex:1 0 auto; }
+  .hero .centre { padding:4.25rem 1rem 1.5rem; gap:1rem; }
+  .hero h1 img { width:max(12rem, min(86vw, 46rem, calc((100vh - 36rem) * 7.64))); width:max(12rem, min(86vw, 46rem, calc((100dvh - 36rem) * 7.64))); }
+  .card a { padding:1rem 1.75rem; }
+  .short { padding:2rem 0 0; }
+  .short ol { gap:.4rem; font-size:1.05rem; }
+}
+@media (min-width: 40.0625rem) and (max-height: 50rem) {
+  .short { padding-top:1.25rem; }
+  .short ol { gap:.15rem; font-size:1rem; }
+  .card a { padding:.75rem 1.75rem; gap:.25rem; }
+}
 @media (max-width: 44rem) {
   .card { grid-template-columns:1fr; } .card a { border-right:0; border-bottom:1px solid var(--line); } .card a:last-child { border-bottom:0; }
   .short { grid-template-columns:1fr; gap:1rem; }
