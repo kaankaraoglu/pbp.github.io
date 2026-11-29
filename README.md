@@ -20,4 +20,4 @@ Text is `{ tr, en }`. Add `unsure: true` to anything the band has not confirmed;
 
 Interface labels are in `src/i18n.js`. Covers go in `public/covers/<cover>.jpg`.
 
-To use a band photo on the home page, add it to `public/` and set `--photo: url(/hero.jpg)` on `.hero` in `src/pages/Home.vue`.
+To use a band photo on the home page, add it to `public/`, give `.hero` in `src/pages/Home.vue` a `background: url(/hero.jpg) center / cover`, and hide `.smoke`.
