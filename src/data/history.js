@@ -5,10 +5,11 @@
 // Text fields are { tr, en }. `unsure: true` marks a fact the band has not
 // confirmed yet; pages show it with a question mark.
 
-// Band names over time. `to: null` means current.
+// Band names over time. `to: null` means current. `start` is the month the
+// name came into use (YYYY-MM); the era bar is drawn to scale from it.
 export const names = [
-  { name: 'Affliction', from: 1999, to: 2011 },
-  { name: 'Pitch Black Process', from: 2011, to: null, unsure: true },
+  { name: 'Affliction', from: 1999, to: 2011, start: '1999-02' },
+  { name: 'Pitch Black Process', from: 2011, to: null, start: '2011-01', unsure: true },
 ]
 
 // A release is the work itself. Each time it came out is an edition.

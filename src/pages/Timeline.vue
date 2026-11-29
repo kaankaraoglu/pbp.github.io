@@ -14,14 +14,16 @@ const meta = (row) => [
   row.edition.label ?? (row.release.type === 'album' ? t('labelUnknown') : null),
   row.edition.kind === 'reissue' && `${t('firstOut')} ${row.release.editions[0].date.slice(0, 4)}`,
 ].filter(Boolean).join(' · ')
-// Era widths are in proportion to the years each name was used, up to now.
-const now = new Date().getFullYear()
-const width = (n) => (n.to ?? now) - n.from
+// Era widths are in proportion to the months each name was used, up to today.
+const months = (ym) => { const [y, m] = ym.split('-').map(Number); return y * 12 + (m - 1) }
+const today = new Date()
+const nowMonths = today.getFullYear() * 12 + today.getMonth()
+const width = (n, i) => (names[i + 1] ? months(names[i + 1].start) : nowMonths) - months(n.start)
 </script>
 
 <template>
   <Layout current="Timeline">
-    <ol class="eras" :aria-label="t('namesLabel')" :style="{ gridTemplateColumns: names.map((n) => `minmax(0, ${width(n)}fr)`).join(' ') }">
+    <ol class="eras" :aria-label="t('namesLabel')" :style="{ gridTemplateColumns: names.map((n, i) => `minmax(0, ${width(n, i)}fr)`).join(' ') }">
       <li v-for="n in names" :key="n.name" :class="{ current: !n.to }" lang="en">
         <span>{{ n.name }}</span>
         <span>{{ span(n) }}<abbr v-if="n.unsure" class="q" :title="t('unsure')">?</abbr></span>
